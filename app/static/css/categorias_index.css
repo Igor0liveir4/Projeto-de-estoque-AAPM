@@ -119,6 +119,7 @@
     background: linear-gradient(135deg, rgba(59,130,246,0.05), transparent);
     opacity: 0;
     transition: opacity var(--transition);
+    pointer-events: none;
   }
 
   .cat-card:hover {
@@ -134,7 +135,13 @@
     border-color: rgba(99,179,237,0.05);
   }
 
-  .cat-left { display: flex; align-items: center; gap: 14px; }
+  .cat-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
 
   .cat-icon {
     width: 44px;
@@ -177,7 +184,12 @@
 
   .cat-status i { font-size: 7px; }
 
-  .cat-actions { display: flex; gap: 8px; }
+  .cat-actions {
+    display: flex;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+  }
 
   .btn-action {
     padding: 7px 12px;
