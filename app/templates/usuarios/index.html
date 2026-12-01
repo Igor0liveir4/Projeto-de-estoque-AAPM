@@ -99,14 +99,14 @@
               <form action="/usuarios/{{ u.id }}/toggle-ativo" method="post" class="usuarios_index-inline-1da9facb4d">
                 <button type="button" class="btn-action btn-toggle {{ 'ativar' if not u.ativo else '' }}"
                   title="{{ 'Ativar usuário' if not u.ativo else 'Desativar usuário' }}"
-                  onclick="abrirModalConfirmacao('/usuarios/{{ u.id }}/toggle-ativo', null, '{{ u.nome }}', '{{ 'ativar' if not u.ativo else 'desativar' }}');">
+                  data-confirm-toggle="/usuarios/{{ u.id }}/toggle-ativo" data-nome="{{ u.nome }}" data-acao="{{ 'ativar' if not u.ativo else 'desativar' }}">
                   <i class="fas fa-{{ 'toggle-on' if u.ativo else 'toggle-off' }}"></i>
                   {{ 'Desativar' if u.ativo else 'Ativar' }}
                 </button>
               </form>
               <form action="/usuarios/{{ u.id }}/excluir" method="post" class="usuarios_index-inline-1da9facb4d">
                 <button type="button" class="btn-action btn-delete" title="Excluir usuário"
-                  onclick="abrirModalConfirmacao(null, '/usuarios/{{ u.id }}/excluir', '{{ u.nome }}');">
+                  data-confirm-delete="/usuarios/{{ u.id }}/excluir" data-nome="{{ u.nome }}">
                   <i class="fas fa-trash"></i> Excluir
                 </button>
               </form>

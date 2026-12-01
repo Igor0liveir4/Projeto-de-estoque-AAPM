@@ -29,7 +29,12 @@ from app.models.movimentacao import Movimentacao
 from app.models.variacoes import Variacao
 from app.models.armario import Armario, StatusArmario
 
-app = FastAPI(title="Gestão de Estoque - AAPM")
+app = FastAPI(
+    title="Gestão de Estoque - AAPM",
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
+)
 
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 templates = Jinja2Templates(directory="app/templates")

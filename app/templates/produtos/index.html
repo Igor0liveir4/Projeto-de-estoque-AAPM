@@ -127,7 +127,7 @@
                             <td class="produtos_index-inline-72a68ac344" onclick="event.stopPropagation();">
                                 <div class="produtos_index-inline-2e75dce2f9">
                                     <form method="POST" action="/produtos/{{ produto.id }}/desativar" class="produtos_index-inline-434fc32ec2">
-                                        <button type="button" class="btn-action-disable" title="Remover item" onclick="abrirModalConfirmacao(null, '/produtos/{{ produto.id }}/desativar', '{{ produto.nome }}');">
+                                        <button type="button" class="btn-action-disable" title="Remover item" data-confirm-delete="/produtos/{{ produto.id }}/desativar" data-nome="{{ produto.nome }}">
                                             <i class="fas fa-trash"></i>
                                         </button>
                                     </form>

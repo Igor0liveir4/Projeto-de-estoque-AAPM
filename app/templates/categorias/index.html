@@ -74,13 +74,13 @@
           <button type="button"
             class="btn-action btn-toggle {{ 'ativar' if not cat.ativa else '' }}"
             title="{{ 'Desativar' if cat.ativa else 'Ativar' }}"
-            onclick="abrirModalConfirmacao('/categorias/{{ cat.id }}/toggle-ativo', null, '{{ cat.nome }}', '{{ 'ativar' if not cat.ativa else 'desativar' }}');">
+            data-confirm-toggle="/categorias/{{ cat.id }}/toggle-ativo" data-nome="{{ cat.nome }}" data-acao="{{ 'ativar' if not cat.ativa else 'desativar' }}">
             <i class="fas fa-{{ 'toggle-on' if cat.ativa else 'toggle-off' }}"></i>
           </button>
         </form>
         <form action="/categorias/{{ cat.id }}/excluir" method="post" class="categorias_index-inline-1da9facb4d">
           <button type="button" class="btn-action btn-delete" title="Excluir"
-            onclick="abrirModalConfirmacao(null, '/categorias/{{ cat.id }}/excluir', '{{ cat.nome }}');">
+            data-confirm-delete="/categorias/{{ cat.id }}/excluir" data-nome="{{ cat.nome }}">
             <i class="fas fa-trash"></i>
           </button>
         </form>

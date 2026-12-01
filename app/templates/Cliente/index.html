@@ -110,7 +110,7 @@
               </a>
               <form class="toggle-form" method="post" action="/cliente/{{ c.id }}/toggle-ativo">
                 <button type="button" title="{{ 'Desativar' if c.ativo else 'Ativar' }}"
-                  onclick="abrirModalConfirmacao('/cliente/{{ c.id }}/toggle-ativo', null, '{{ c.nome }}', '{{ 'ativar' if not c.ativo else 'desativar' }}');">
+                  data-confirm-toggle="/cliente/{{ c.id }}/toggle-ativo" data-nome="{{ c.nome }}" data-acao="{{ 'ativar' if not c.ativo else 'desativar' }}">
                   <i class="fas fa-{{ 'toggle-on' if c.ativo else 'toggle-off' }} clientes_index-inline-ba62946b0e"></i>
                 </button>
               </form>

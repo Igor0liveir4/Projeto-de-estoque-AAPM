@@ -3,7 +3,7 @@
   <div class="modal-content">
     <h3 id="modalTitulo">Escolha uma ação</h3>
     <p id="modalMensagem">O que deseja fazer com este item?</p>
-    
+
     <div class="modal-actions">
       <form id="formDesativar" action="" method="POST">
         <button type="submit" id="btnConfirmarPrincipal" class="btn-desativar">Desativar</button>
@@ -13,61 +13,9 @@
         <button type="submit" id="btnDeletar" class="btn-deletar">Deletar</button>
       </form>
 
-      <button type="button" class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+      <button type="button" class="btn-cancelar">Cancelar</button>
     </div>
   </div>
 </div>
 
-
-
-<script>
-  function abrirModalConfirmacao(urlAcao, urlDeletar, nomeItem, tipoAcao = 'desativar') {
-    const nome = nomeItem || 'este item';
-    const acaoLabel = tipoAcao === 'ativar' ? 'Ativar' : 'Desativar';
-    
-    const formDesativar = document.getElementById('formDesativar');
-    const formDeletar = document.getElementById('formDeletar');
-    
-    // Determina qual ação mostrar (nunca mostra ambas)
-    const isToggle = urlAcao && urlAcao !== null;
-    const isDelete = urlDeletar && urlDeletar !== null;
-    
-    if (isToggle) {
-      // Modo toggle (Ativar/Desativar)
-      document.getElementById('modalTitulo').innerText = `${acaoLabel} "${nome}"`;
-      document.getElementById('modalMensagem').innerText = `Tem certeza que deseja ${tipoAcao} este item?`;
-      
-      formDesativar.action = urlAcao;
-      formDesativar.style.display = 'block';
-      formDeletar.style.display = 'none';
-      
-      const btnPrincipal = document.getElementById('btnConfirmarPrincipal');
-      btnPrincipal.innerText = acaoLabel;
-      btnPrincipal.className = tipoAcao === 'ativar' ? 'btn-ativar' : 'btn-desativar';
-    } else if (isDelete) {
-      // Modo deletar puro
-      document.getElementById('modalTitulo').innerText = 'Excluir item';
-      document.getElementById('modalMensagem').innerText = `Tem certeza que deseja excluir "${nome}"? Esta ação não pode ser desfeita.`;
-      
-      formDesativar.style.display = 'none';
-      formDeletar.action = urlDeletar;
-      formDeletar.style.display = 'block';
-    }
-    
-    document.getElementById('modalConfirmacao').style.display = 'flex';
-  }
-
-  function fecharModal() {
-    document.getElementById('modalConfirmacao').style.display = 'none';
-  }
-
-  // Fecha clicando fora do modal
-  document.getElementById('modalConfirmacao').addEventListener('click', function (e) {
-    if (e.target === this) fecharModal();
-  });
-
-  // Fecha com a tecla Esc
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') fecharModal();
-  });
-</script>
+<script src="/static/js/modal_confirmacao.js" defer></script>
